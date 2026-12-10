@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Letter | KARYVN Technologies</title>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* Every position is in mm and matches tools/build_letterhead.py (the blank PDF).
+       Barlow: ascent 1em, descent .2em, so with line-height:1 the baseline sits .9em below the box top. */
+    :root { --ink:#17171A; --soft:#5D5D63; --rule:#DEDCD6; --neel:#1F2A66; --geru:#9A3B24; --haldi:#D9A21B; --on:#F7F5F0; --paper:#FAF9F6;
+            --en:Barlow, "Helvetica Neue", Arial, sans-serif; }
+    * { box-sizing:border-box; }
+    html { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    body { margin:0; background:#E9E7E1; color:var(--ink); font-family:var(--en); }
+
+    .tools { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; padding:14px 20px; background:var(--paper); border-bottom:1px solid var(--rule); font-size:15px; }
+    .tools p { margin:0; color:var(--soft); flex:1 1 320px; }
+    .tools button { font:500 15px var(--en); padding:9px 16px; border:0; border-radius:6px; background:var(--neel); color:var(--on); cursor:pointer; }
+    .tools button:focus-visible, [contenteditable]:focus-visible { outline:2px solid var(--neel); outline-offset:3px; }
+    .tools a { color:var(--neel); }
+
+    .sheet { position:relative; width:210mm; min-height:297mm; margin:24px auto 48px; background:#fff; box-shadow:0 1px 3px rgba(23,23,26,.12); }
+
+    /* The letterhead layer: absolute on screen, fixed (so on every page) in print */
+    .lh { position:absolute; left:0; top:0; width:210mm; height:297mm; pointer-events:none; }
+    .lh > * { position:absolute; margin:0; }
+    .lh-band { left:0; top:0; width:5mm; height:297mm; display:flex; flex-direction:column; }
+    .lh-band i { display:block; }
+    .lh-band i:nth-child(1) { height:202mm; background:var(--neel); }
+    .lh-band i:nth-child(2) { height:70.7mm; background:var(--geru); }
+    .lh-band i:nth-child(3) { flex:1; background:var(--haldi); }
+    .lh-mark { left:112mm; top:150mm; width:98mm; height:118mm; }
+    .lh-word { left:21.47mm; top:16.47mm; width:51.06mm; height:auto; }
+    .lh-desc { right:18mm; top:18.31mm; text-align:right; font-size:8.5pt; font-weight:500; line-height:4.5mm; letter-spacing:.06em; margin-right:-.06em; color:var(--neel); }
+    .lh-rule { top:34mm; height:.6mm; border-radius:.3mm; }
+    .lh-rule--1 { left:22mm; width:149.4mm; background:var(--neel); }
+    .lh-rule--2 { left:172.2mm; width:14mm; background:var(--geru); }
+    .lh-rule--3 { left:187mm; width:5mm; background:var(--haldi); }
+    .lh-hair { left:22mm; width:170mm; top:270.85mm; height:.3mm; background:var(--rule); }
+    .lh-row { left:22mm; right:18mm; display:flex; justify-content:space-between; font-size:8.3pt; line-height:1; color:var(--soft); white-space:nowrap; }
+    .lh-row--1 { top:275.37mm; }
+    .lh-row--2 { top:281.37mm; }
+    .lh-row b { font-weight:500; color:var(--neel); margin-right:1.4mm; }
+    .lh-row .item + .item { margin-left:5mm; }
+    .lh-tag { font-weight:500; color:var(--neel); }
+
+    /* thead/tfoot repeat on every printed page, keeping text clear of the header and footer */
+    .flow { position:relative; width:100%; border-collapse:collapse; }
+    .flow thead td { height:50mm; padding:0; }
+    .flow tfoot td { height:35mm; padding:0; }
+    .flow tbody td { padding:0 18mm 0 22mm; vertical-align:top; }
+
+    .letter { font-size:10.5pt; line-height:1.55; }
+    .letter [contenteditable] { outline:none; border-radius:2px; white-space:pre-wrap; }
+    .letter [contenteditable]:hover { background:rgba(31,42,102,.04); }
+    .letter [contenteditable]:empty::before { content:attr(data-placeholder); color:#A3A2A0; }
+    .f-date { margin:0 0 8mm; }
+    .f-to { margin:0 0 8mm; }
+    .f-subject { margin:0 0 6mm; font-weight:500; }
+    .f-body { min-height:60mm; }
+    .f-close { margin:10mm 0 0; }
+
+    @page { size:A4; margin:0; }
+    @media print {
+      body { background:#fff; }
+      .tools { display:none; }
+      .sheet { margin:0; box-shadow:none; min-height:0; }
+      .lh { position:fixed; }
+      .letter [contenteditable]:hover { background:none; }
+      .letter [contenteditable]:empty { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="tools">
+    <p>Click any part of the letter to type. Then print, or choose "Save as PDF" as the printer. Long letters carry on to more pages with the same letterhead. A <a href="karyvn-letterhead-a4.pdf" download>blank PDF</a> is here too.</p>
+    <button type="button" id="print">Print or save as PDF</button>
+  </div>
+
+  <div class="sheet">
+    <div class="lh" aria-hidden="true">
+      <img class="lh-mark" src="karyvn-letterhead-mark.png" alt="">
+      <div class="lh-band"><i></i><i></i><i></i></div>
+      <img class="lh-word" src="../logo/karyavan-wordmark-ink.svg" alt="">
+      <p class="lh-desc">TECHNOLOGY SERVICES<br>AND SAAS PRODUCTS</p>
+      <i class="lh-rule lh-rule--1"></i><i class="lh-rule lh-rule--2"></i><i class="lh-rule lh-rule--3"></i>
+      <i class="lh-hair"></i>
+      <p class="lh-row lh-row--1"><span><b>A</b>GF 44, Sunrise Commercial Complex, Surat, Gujarat, India</span><span class="lh-tag">Software for our clients, and software of our own.</span></p>
+      <p class="lh-row lh-row--2"><span><span class="item"><b>T</b>+91 70962 00343</span><span class="item"><b>E</b>contact@karyvn.tech</span><span class="item"><b>W</b>karyvn.tech</span></span></p>
+    </div>
+
+    <table class="flow" role="presentation">
+      <thead><tr><td></td></tr></thead>
+      <tfoot><tr><td></td></tr></tfoot>
+      <tbody><tr><td>
+        <div class="letter">
+          <p class="f-date" id="date" contenteditable="true" data-placeholder="Date"></p>
+          <p class="f-to" contenteditable="true" data-placeholder="Recipient name&#10;Company&#10;Address"></p>
+          <p class="f-subject" contenteditable="true" data-placeholder="Subject"></p>
+          <div class="f-body" contenteditable="true" data-placeholder="Dear …&#10;&#10;Write the letter here."></div>
+          <p class="f-close" contenteditable="true" data-placeholder="Regards,&#10;&#10;Name&#10;Role, KARYVN Technologies"></p>
+        </div>
+      </td></tr></tbody>
+    </table>
+  </div>
+
+  <script>
+    document.getElementById("date").textContent =
+      new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+    document.getElementById("print").addEventListener("click", function () { window.print(); });
+    // Paste as plain text so formatting from other apps doesn't come along
+    document.querySelectorAll("[contenteditable]").forEach(function (el) {
+      el.addEventListener("paste", function (e) {
+        e.preventDefault();
+        document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text/plain"));
+      });
+    });
+  </script>
+</body>
+</html>

@@ -80,3 +80,16 @@ Check GitHub's current documentation on custom domains before changing DNS, in c
 - After changing page content, update `<lastmod>` in `sitemap.xml`.
 - Once the site is live, add it to Google Search Console and submit `sitemap.xml`. A Google
   Business Profile for the Surat office helps local search.
+
+## Brand kit
+
+`brand/` (live at `/brand/`, not indexed by search engines) holds the logo files, social images, business card, email signature (`brand/email/`) and A4 letterhead (`brand/letterhead/`), plus a guidelines page. The logo is the website's own wordmark and kā favicon, outlined from Barlow.
+
+To rebuild after changing details, with Barlow from github.com/google/fonts (`ofl/barlow`) in a folder (the fonts aren't kept here):
+
+```
+python3 tools/build_brand.py path/to/Barlow-Regular.ttf     # logo SVGs and brand/index.html
+python3 tools/build_letterhead.py path/to/barlow-folder     # blank letterhead PDF
+```
+
+The PNGs, email signature and the typing letterhead (`brand/letterhead/index.html`) are edited directly.
