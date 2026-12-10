@@ -30,7 +30,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/site.js" defer></script>
@@ -164,13 +164,14 @@
 
   <header class="bar">
     <nav class="bar__inner" aria-label="Main">
-      <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-      <a class="bar__link bar__link--start" href="/services/">Services</a>
-      <a class="bar__link" href="/products/">Products</a>
       <a class="wordmark" href="/" aria-label="kāryavān, KARYVN Technologies home">kāryavān</a>
-      <a class="bar__link" href="/about/">About</a>
-      <a class="bar__link bar__link--end" href="/contact/">Contact</a>
-      <a class="bar__mail" href="/contact/">Contact</a>
+      <div class="bar__links">
+        <a class="bar__link" href="/services/">Services</a>
+        <a class="bar__link" href="/products/">Products</a>
+        <a class="bar__link" href="/about/">About</a>
+      </div>
+      <a class="btn btn--primary btn--sm bar__cta" href="/contact/">Start a project</a>
+      <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </nav>
     <nav id="menu" class="menu" aria-label="Menu" hidden>
       <a href="/" aria-current="page">Home</a>
@@ -178,18 +179,26 @@
       <a href="/products/">Products</a>
       <a href="/about/">About</a>
       <a href="/contact/">Contact</a>
+      <a class="btn btn--primary" href="/contact/">Start a project</a>
     </nav>
   </header>
 
   <main id="main">
-    <section class="panel panel--neel panel--hero" aria-labelledby="hero-title">
+    <section class="panel panel--neel hero" aria-labelledby="hero-title">
       <span class="panel__bg" lang="hi" aria-hidden="true">कार्यवान</span>
-      <div class="panel__body">
-        <h1 id="hero-title" class="panel__title">Software for our clients, and software of our own.</h1>
-        <p class="panel__en">KARYVN Technologies is a hybrid technology company in Surat: we deliver technology services to businesses, and we're building SaaS products of our own.</p>
+      <div class="hero__text">
+        <h1 id="hero-title" class="hero__title">Software for our clients, and software of our own.</h1>
+        <p class="hero__lede">KARYVN Technologies is a hybrid technology company in Surat. We design and build websites, apps and platforms for businesses, and we're building SaaS products of our own.</p>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="/contact/">Start a project</a>
+          <a class="btn btn--ghost" href="/products/">See our products</a>
+        </div>
       </div>
-      <p class="cap cap--left">KARYVN Technologies, Surat</p>
-      <a class="cap cap--right" href="/contact/">Start a project <svg class="cap__arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div class="hero__screens">
+        <div class="mock mock--sm" role="img" aria-label="Illustration of Lekha showing a list of invoices and their payment status"><div class="mock__top"><i></i><i></i><i></i><b>Invoices</b><span class="mock__app">Lekha</span></div><div class="mock__row"><span>INV-1042</span><span>Patel Hardware</span><span>₹18,400</span><i class="tag tag--ok">Paid</i></div><div class="mock__row"><span>INV-1041</span><span>Mehta & Sons</span><span>₹6,250</span><i class="tag tag--due">Due</i></div><div class="mock__row"><span>INV-1040</span><span>Shree Agencies</span><span>₹32,900</span><i class="tag tag--ok">Paid</i></div><div class="mock__sum"><span>GST this month</span><span>₹42,310</span></div></div>
+        <div class="mock mock--sm" role="img" aria-label="Illustration of Sahayak answering a customer question in a chat"><div class="mock__top"><i></i><i></i><i></i><b>Website chat</b><span class="mock__app">Sahayak</span></div><p class="mock__bubble">Do you deliver to Ahmedabad?</p><p class="mock__bubble mock__bubble--bot">Yes, orders reach Ahmedabad in 2–3 days. Shall I check stock for you?</p></div>
+        <div class="mock mock--sm" role="img" aria-label="Illustration of Kosh showing stock levels, with one item running low"><div class="mock__top"><i></i><i></i><i></i><b>Stock: all locations</b><span class="mock__app">Kosh</span></div><div class="mock__stock"><span>Steel water bottles</span><span>46</span><div class="mock__bar"><span style="width:46%"></span></div></div><div class="mock__stock"><span>USB-C cables</span><span>124</span><div class="mock__bar"><span style="width:90%"></span></div></div><div class="mock__stock"><span>A5 notebooks</span><span><i class="tag tag--late">Low</i> 12</span><div class="mock__bar mock__bar--low"><span style="width:12%"></span></div></div></div>
+      </div>
     </section>
 
     <div class="ticker" role="region" aria-label="What we build">
@@ -204,7 +213,7 @@
     </section>
 
     <div class="duo">
-      <a class="panel panel--geru panel--half" href="/services/">
+      <a class="panel panel--neel panel--half" href="/services/">
         <span class="panel__body">
           <span class="panel__title panel__title--md">For clients</span>
           <span class="panel__en">Technology services, from a first website to a full platform.</span>
@@ -261,6 +270,21 @@
       </div>
     </section>
 
+    <section class="block" aria-labelledby="tech-title">
+      <div class="block__head">
+        <h2 id="tech-title" class="block__title">Technology we use</h2>
+        <a class="textlink" href="/services/#stack">How we work <svg class="cap__arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <dl class="stack stack--6">
+        <div><dt>Frontend</dt><dd>TypeScript, React, Next.js</dd></div>
+        <div><dt>Backend</dt><dd>Node.js, Python</dd></div>
+        <div><dt>Mobile</dt><dd>React Native, Flutter</dd></div>
+        <div><dt>Databases</dt><dd>PostgreSQL, MongoDB, Redis</dd></div>
+        <div><dt>Cloud and DevOps</dt><dd>AWS, Google Cloud, Docker</dd></div>
+        <div><dt>AI</dt><dd>LLM APIs, vector search</dd></div>
+      </dl>
+    </section>
+
     <section class="block" aria-labelledby="ways-title">
       <h2 id="ways-title" class="block__title">Ways to work with us</h2>
       <div class="values">
@@ -294,27 +318,27 @@
         <span class="panel__body">
           <span class="panel__title panel__title--sm">Lekha</span>
           <span class="panel__en">Billing and GST invoicing for small businesses.</span>
-          <div class="mock mock--sm" role="img" aria-label="Illustration of Lekha showing a list of invoices and their payment status"><div class="mock__top"><i></i><i></i><i></i><b>Invoices</b></div><div class="mock__row"><span>INV-1042</span><span>Patel Hardware</span><span>₹18,400</span><i class="tag tag--ok">Paid</i></div><div class="mock__row"><span>INV-1041</span><span>Mehta & Sons</span><span>₹6,250</span><i class="tag tag--due">Due</i></div><div class="mock__row"><span>INV-1040</span><span>Shree Agencies</span><span>₹32,900</span><i class="tag tag--ok">Paid</i></div><div class="mock__sum"><span>GST this month</span><span>₹42,310</span></div></div>
+          <div class="mock mock--sm" role="img" aria-label="Illustration of Lekha showing a list of invoices and their payment status"><div class="mock__top"><i></i><i></i><i></i><b>Invoices</b><span class="mock__app">Lekha</span></div><div class="mock__row"><span>INV-1042</span><span>Patel Hardware</span><span>₹18,400</span><i class="tag tag--ok">Paid</i></div><div class="mock__row"><span>INV-1041</span><span>Mehta & Sons</span><span>₹6,250</span><i class="tag tag--due">Due</i></div><div class="mock__row"><span>INV-1040</span><span>Shree Agencies</span><span>₹32,900</span><i class="tag tag--ok">Paid</i></div><div class="mock__sum"><span>GST this month</span><span>₹42,310</span></div></div>
         </span>
         <span class="cap cap--left">In development</span>
         <span class="cap cap--right">Learn more <svg class="cap__arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
       </a>
-      <a class="panel panel--geru panel--third" href="/products/#sahayak">
+      <a class="panel panel--deep panel--third" href="/products/#sahayak">
         <span class="panel__bg panel__bg--sm" lang="hi" aria-hidden="true">सहायक</span>
         <span class="panel__body">
           <span class="panel__title panel__title--sm">Sahayak</span>
           <span class="panel__en">An AI assistant that answers your customers.</span>
-          <div class="mock mock--sm" role="img" aria-label="Illustration of Sahayak answering a customer question in a chat"><div class="mock__top"><i></i><i></i><i></i><b>Website chat</b></div><p class="mock__bubble">Do you deliver to Ahmedabad?</p><p class="mock__bubble mock__bubble--bot">Yes, orders reach Ahmedabad in 2–3 days. Shall I check stock for you?</p></div>
+          <div class="mock mock--sm" role="img" aria-label="Illustration of Sahayak answering a customer question in a chat"><div class="mock__top"><i></i><i></i><i></i><b>Website chat</b><span class="mock__app">Sahayak</span></div><p class="mock__bubble">Do you deliver to Ahmedabad?</p><p class="mock__bubble mock__bubble--bot">Yes, orders reach Ahmedabad in 2–3 days. Shall I check stock for you?</p></div>
         </span>
         <span class="cap cap--left">In development</span>
         <span class="cap cap--right">Learn more <svg class="cap__arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
       </a>
-      <a class="panel panel--deep panel--third" href="/products/#kosh">
+      <a class="panel panel--neel panel--third" href="/products/#kosh">
         <span class="panel__bg panel__bg--sm" lang="hi" aria-hidden="true">कोष</span>
         <span class="panel__body">
           <span class="panel__title panel__title--sm">Kosh</span>
           <span class="panel__en">Inventory and stock tracking across locations.</span>
-          <div class="mock mock--sm" role="img" aria-label="Illustration of Kosh showing stock levels, with one item running low"><div class="mock__top"><i></i><i></i><i></i><b>Stock: all locations</b></div><div class="mock__stock"><span>Steel water bottles</span><span>46</span><div class="mock__bar"><span style="width:46%"></span></div></div><div class="mock__stock"><span>USB-C cables</span><span>124</span><div class="mock__bar"><span style="width:90%"></span></div></div><div class="mock__stock"><span>A5 notebooks</span><span><i class="tag tag--late">Low</i> 12</span><div class="mock__bar mock__bar--low"><span style="width:12%"></span></div></div></div>
+          <div class="mock mock--sm" role="img" aria-label="Illustration of Kosh showing stock levels, with one item running low"><div class="mock__top"><i></i><i></i><i></i><b>Stock: all locations</b><span class="mock__app">Kosh</span></div><div class="mock__stock"><span>Steel water bottles</span><span>46</span><div class="mock__bar"><span style="width:46%"></span></div></div><div class="mock__stock"><span>USB-C cables</span><span>124</span><div class="mock__bar"><span style="width:90%"></span></div></div><div class="mock__stock"><span>A5 notebooks</span><span><i class="tag tag--late">Low</i> 12</span><div class="mock__bar mock__bar--low"><span style="width:12%"></span></div></div></div>
         </span>
         <span class="cap cap--left">In development</span>
         <span class="cap cap--right">Learn more <svg class="cap__arrow" aria-hidden="true"><use href="#arrow"/></svg></span>

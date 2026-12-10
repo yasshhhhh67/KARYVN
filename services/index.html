@@ -30,7 +30,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/site.js" defer></script>
@@ -151,13 +151,14 @@
 
   <header class="bar">
     <nav class="bar__inner" aria-label="Main">
-      <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-      <a class="bar__link bar__link--start" href="/services/" aria-current="page">Services</a>
-      <a class="bar__link" href="/products/">Products</a>
       <a class="wordmark" href="/" aria-label="kāryavān, KARYVN Technologies home">kāryavān</a>
-      <a class="bar__link" href="/about/">About</a>
-      <a class="bar__link bar__link--end" href="/contact/">Contact</a>
-      <a class="bar__mail" href="/contact/">Contact</a>
+      <div class="bar__links">
+        <a class="bar__link" href="/services/" aria-current="page">Services</a>
+        <a class="bar__link" href="/products/">Products</a>
+        <a class="bar__link" href="/about/">About</a>
+      </div>
+      <a class="btn btn--primary btn--sm bar__cta" href="/contact/">Start a project</a>
+      <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </nav>
     <nav id="menu" class="menu" aria-label="Menu" hidden>
       <a href="/">Home</a>
@@ -165,11 +166,12 @@
       <a href="/products/">Products</a>
       <a href="/about/">About</a>
       <a href="/contact/">Contact</a>
+      <a class="btn btn--primary" href="/contact/">Start a project</a>
     </nav>
   </header>
 
   <main id="main">
-    <section class="panel panel--geru panel--page" aria-labelledby="page-title">
+    <section class="panel panel--neel panel--page" aria-labelledby="page-title">
       <div class="panel__body">
         <h1 id="page-title" class="panel__title panel__title--md">Services</h1>
         <p class="panel__en">We design, build and run software for businesses that need it done properly, from a first website to a full platform.</p>
@@ -282,7 +284,7 @@
       </ol>
     </section>
 
-    <section class="block" aria-labelledby="stack-title">
+    <section class="block" id="stack" aria-labelledby="stack-title">
       <h2 id="stack-title" class="block__title">Technology we use</h2>
       <p class="lede">We choose tools for each project, but these are the ones we reach for most.</p>
       <dl class="stack">

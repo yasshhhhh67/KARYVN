@@ -64,7 +64,7 @@ def head(title, desc, path, graph):
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/site.js" defer></script>
@@ -114,15 +114,14 @@ def page_ld(kind, path, name):
     ]
 
 
-NAV = [("/services/", "Services"), ("/products/", "Products"), ("/about/", "About"), ("/contact/", "Contact")]
+NAV = [("/services/", "Services"), ("/products/", "Products"), ("/about/", "About")]
 
 
 def bar(active):
     def cur(href):
         return ' aria-current="page"' if href == active else ""
-    mods = ["bar__link--start", "", "", "bar__link--end"]
-    links = [f'<a class="{("bar__link " + m).strip()}" href="{h}"{cur(h)}>{l}</a>' for (h, l), m in zip(NAV, mods)]
-    menu = "\n      ".join(f'<a href="{h}"{cur(h)}>{l}</a>' for h, l in [("/", "Home")] + NAV)
+    links = "\n        ".join(f'<a class="bar__link" href="{h}"{cur(h)}>{l}</a>' for h, l in NAV)
+    menu = "\n      ".join(f'<a href="{h}"{cur(h)}>{l}</a>' for h, l in [("/", "Home")] + NAV + [("/contact/", "Contact")])
     return f"""</head>
 <body>
   <!-- Thin drawn arrow used in captions and links -->
@@ -136,16 +135,16 @@ def bar(active):
 
   <header class="bar">
     <nav class="bar__inner" aria-label="Main">
-      <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-      {links[0]}
-      {links[1]}
       <a class="wordmark" href="/" aria-label="kāryavān, KARYVN Technologies home">kāryavān</a>
-      {links[2]}
-      {links[3]}
-      <a class="bar__mail" href="/contact/"{cur('/contact/')}>Contact</a>
+      <div class="bar__links">
+        {links}
+      </div>
+      <a class="btn btn--primary btn--sm bar__cta" href="/contact/"{cur('/contact/')}>Start a project</a>
+      <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </nav>
     <nav id="menu" class="menu" aria-label="Menu" hidden>
       {menu}
+      <a class="btn btn--primary" href="/contact/">Start a project</a>
     </nav>
   </header>
 """
@@ -294,7 +293,7 @@ def mock_lekha(sm=False):
         rows = rows[:3]
     r = "".join(f'<div class="mock__row"><span>{a}</span><span>{b}</span><span>{c}</span><i class="tag tag--{d}">{e}</i></div>' for a, b, c, d, e in rows)
     return (f'<div class="mock{" mock--sm" if sm else ""}" role="img" aria-label="Illustration of Lekha showing a list of invoices and their payment status">'
-            f'<div class="mock__top"><i></i><i></i><i></i><b>Invoices</b></div>{r}'
+            f'<div class="mock__top"><i></i><i></i><i></i><b>Invoices</b><span class="mock__app">Lekha</span></div>{r}'
             f'<div class="mock__sum"><span>GST this month</span><span>₹42,310</span></div></div>')
 
 
@@ -308,7 +307,7 @@ def mock_sahayak(sm=False):
     m = "".join(f'<p class="mock__bubble{" mock__bubble--bot" if k else ""}">{t}</p>' for k, t in msgs)
     note = "" if sm else '<p class="mock__note">Sahayak can hand the chat to your team at any point</p>'
     return (f'<div class="mock{" mock--sm" if sm else ""}" role="img" aria-label="Illustration of Sahayak answering a customer question in a chat">'
-            f'<div class="mock__top"><i></i><i></i><i></i><b>Website chat</b></div>{m}{note}</div>')
+            f'<div class="mock__top"><i></i><i></i><i></i><b>Website chat</b><span class="mock__app">Sahayak</span></div>{m}{note}</div>')
 
 
 def mock_kosh(sm=False):
@@ -321,7 +320,7 @@ def mock_kosh(sm=False):
         f'<div class="mock__bar{" mock__bar--low" if low else ""}"><span style="width:{w}%"></span></div></div>'
         for n, q, w, low in items)
     return (f'<div class="mock{" mock--sm" if sm else ""}" role="img" aria-label="Illustration of Kosh showing stock levels, with one item running low">'
-            f'<div class="mock__top"><i></i><i></i><i></i><b>Stock: all locations</b></div>{rows}</div>')
+            f'<div class="mock__top"><i></i><i></i><i></i><b>Stock: all locations</b><span class="mock__app">Kosh</span></div>{rows}</div>')
 
 
 PRODUCTS = [
@@ -330,12 +329,12 @@ PRODUCTS = [
      "Lekha brings invoices, payments and GST into one simple workflow, so owners spend less time on paperwork and always know who owes what.",
      "small businesses, shops and freelancers who bill customers every week.",
      ["GST-ready invoices", "Payment reminders by email and WhatsApp", "Simple reports for your accountant", "Works on phone and desktop"]),
-    ("sahayak", "Sahayak", "सहायक", "panel--geru", mock_sahayak,
+    ("sahayak", "Sahayak", "सहायक", "panel--deep", mock_sahayak,
      "An AI assistant that answers your customers.",
      "Sahayak learns from your documents, catalogue and past conversations, then answers customer questions on your website and WhatsApp, and hands over to a person when it should.",
      "businesses that answer the same customer questions every day.",
      ["Trained on your own content", "Website chat and WhatsApp", "Hands over to your team when needed", "Answers in English and Hindi"]),
-    ("kosh", "Kosh", "कोष", "panel--deep", mock_kosh,
+    ("kosh", "Kosh", "कोष", "panel--neel", mock_kosh,
      "Inventory and stock tracking across locations.",
      "Kosh keeps stock counts right across stores and warehouses, warns you before items run out, and shows what is actually selling.",
      "retailers and distributors with stock in more than one place.",
@@ -348,6 +347,10 @@ def steps_html():
           <h3 class="step__title"><span class="step__num">{i}</span> {t}</h3>
           <p>{d}</p>
         </li>""" for i, (t, d) in enumerate(STEPS, 1))
+
+
+def stack_html():
+    return "\n".join(f"""        <div><dt>{a}</dt><dd>{t}</dd></div>""" for a, t in STACK)
 
 
 def ways_html():
@@ -393,14 +396,21 @@ def home():
                  "/", [ORG, WEBSITE, faq_ld])
             + bar("/") + f"""
   <main id="main">
-    <section class="panel panel--neel panel--hero" aria-labelledby="hero-title">
+    <section class="panel panel--neel hero" aria-labelledby="hero-title">
       <span class="panel__bg" lang="hi" aria-hidden="true">कार्यवान</span>
-      <div class="panel__body">
-        <h1 id="hero-title" class="panel__title">Software for our clients, and software of our own.</h1>
-        <p class="panel__en">KARYVN Technologies is a hybrid technology company in {CITY}: we deliver technology services to businesses, and we're building SaaS products of our own.</p>
+      <div class="hero__text">
+        <h1 id="hero-title" class="hero__title">Software for our clients, and software of our own.</h1>
+        <p class="hero__lede">KARYVN Technologies is a hybrid technology company in {CITY}. We design and build websites, apps and platforms for businesses, and we're building SaaS products of our own.</p>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="/contact/">Start a project</a>
+          <a class="btn btn--ghost" href="/products/">See our products</a>
+        </div>
       </div>
-      <p class="cap cap--left">KARYVN Technologies, {CITY}</p>
-      <a class="cap cap--right" href="/contact/">Start a project {ARROW}</a>
+      <div class="hero__screens">
+        {mock_lekha(True)}
+        {mock_sahayak(True)}
+        {mock_kosh(True)}
+      </div>
     </section>
 
     <div class="ticker" role="region" aria-label="What we build">
@@ -415,7 +425,7 @@ def home():
     </section>
 
     <div class="duo">
-      <a class="panel panel--geru panel--half" href="/services/">
+      <a class="panel panel--neel panel--half" href="/services/">
         <span class="panel__body">
           <span class="panel__title panel__title--md">For clients</span>
           <span class="panel__en">Technology services, from a first website to a full platform.</span>
@@ -441,6 +451,16 @@ def home():
       <div class="grid3">
 {services}
       </div>
+    </section>
+
+    <section class="block" aria-labelledby="tech-title">
+      <div class="block__head">
+        <h2 id="tech-title" class="block__title">Technology we use</h2>
+        <a class="textlink" href="/services/#stack">How we work {ARROW}</a>
+      </div>
+      <dl class="stack stack--6">
+{stack_html()}
+      </dl>
     </section>
 
     <section class="block" aria-labelledby="ways-title">
@@ -488,7 +508,6 @@ def services():
             </ul>
           </div>
         </div>""" for sid, name, text, inc in SERVICES)
-    stack = "\n".join(f"""        <div><dt>{a}</dt><dd>{t}</dd></div>""" for a, t in STACK)
     svc_ld = [{"@type": "Service", "@id": f"{SITE}/services/#{sid}", "name": name, "description": text,
                "serviceType": name, "provider": {"@id": ORG_ID}, "areaServed": "IN"}
               for sid, name, text, _ in SERVICES]
@@ -497,7 +516,7 @@ def services():
                  "/services/", page_ld("WebPage", "/services/", "Services") + svc_ld)
             + bar("/services/") + f"""
   <main id="main">
-    <section class="panel panel--geru panel--page" aria-labelledby="page-title">
+    <section class="panel panel--neel panel--page" aria-labelledby="page-title">
       <div class="panel__body">
         <h1 id="page-title" class="panel__title panel__title--md">Services</h1>
         <p class="panel__en">We design, build and run software for businesses that need it done properly, from a first website to a full platform.</p>
@@ -528,11 +547,11 @@ def services():
       </ol>
     </section>
 
-    <section class="block" aria-labelledby="stack-title">
+    <section class="block" id="stack" aria-labelledby="stack-title">
       <h2 id="stack-title" class="block__title">Technology we use</h2>
       <p class="lede">We choose tools for each project, but these are the ones we reach for most.</p>
       <dl class="stack">
-{stack}
+{stack_html()}
       </dl>
     </section>
 {CONTACT_PANEL}  </main>
@@ -677,7 +696,7 @@ def contact():
                  "/contact/", page_ld("ContactPage", "/contact/", "Contact"))
             + bar("/contact/") + f"""
   <main id="main">
-    <section class="panel panel--haldi panel--page" aria-labelledby="page-title">
+    <section class="panel panel--deep panel--page" aria-labelledby="page-title">
       <span class="panel__bg" lang="hi" aria-hidden="true">लिखिए</span>
       <div class="panel__body">
         <h1 id="page-title" class="panel__title panel__title--md">Contact</h1>

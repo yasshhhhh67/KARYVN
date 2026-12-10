@@ -30,7 +30,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/site.js" defer></script>
@@ -85,13 +85,14 @@
 
   <header class="bar">
     <nav class="bar__inner" aria-label="Main">
-      <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-      <a class="bar__link bar__link--start" href="/services/">Services</a>
-      <a class="bar__link" href="/products/" aria-current="page">Products</a>
       <a class="wordmark" href="/" aria-label="kāryavān, KARYVN Technologies home">kāryavān</a>
-      <a class="bar__link" href="/about/">About</a>
-      <a class="bar__link bar__link--end" href="/contact/">Contact</a>
-      <a class="bar__mail" href="/contact/">Contact</a>
+      <div class="bar__links">
+        <a class="bar__link" href="/services/">Services</a>
+        <a class="bar__link" href="/products/" aria-current="page">Products</a>
+        <a class="bar__link" href="/about/">About</a>
+      </div>
+      <a class="btn btn--primary btn--sm bar__cta" href="/contact/">Start a project</a>
+      <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     </nav>
     <nav id="menu" class="menu" aria-label="Menu" hidden>
       <a href="/">Home</a>
@@ -99,6 +100,7 @@
       <a href="/products/" aria-current="page">Products</a>
       <a href="/about/">About</a>
       <a href="/contact/">Contact</a>
+      <a class="btn btn--primary" href="/contact/">Start a project</a>
     </nav>
   </header>
 
@@ -116,7 +118,7 @@
         <span class="panel__bg panel__bg--sm" lang="hi" aria-hidden="true">लेखा</span>
         <div class="panel__body">
           <p class="panel__title panel__title--md" aria-hidden="true">Lekha</p>
-          <div class="mock" role="img" aria-label="Illustration of Lekha showing a list of invoices and their payment status"><div class="mock__top"><i></i><i></i><i></i><b>Invoices</b></div><div class="mock__row"><span>INV-1042</span><span>Patel Hardware</span><span>₹18,400</span><i class="tag tag--ok">Paid</i></div><div class="mock__row"><span>INV-1041</span><span>Mehta & Sons</span><span>₹6,250</span><i class="tag tag--due">Due</i></div><div class="mock__row"><span>INV-1040</span><span>Shree Agencies</span><span>₹32,900</span><i class="tag tag--ok">Paid</i></div><div class="mock__row"><span>INV-1039</span><span>Rao Electricals</span><span>₹9,780</span><i class="tag tag--late">Overdue</i></div><div class="mock__sum"><span>GST this month</span><span>₹42,310</span></div></div>
+          <div class="mock" role="img" aria-label="Illustration of Lekha showing a list of invoices and their payment status"><div class="mock__top"><i></i><i></i><i></i><b>Invoices</b><span class="mock__app">Lekha</span></div><div class="mock__row"><span>INV-1042</span><span>Patel Hardware</span><span>₹18,400</span><i class="tag tag--ok">Paid</i></div><div class="mock__row"><span>INV-1041</span><span>Mehta & Sons</span><span>₹6,250</span><i class="tag tag--due">Due</i></div><div class="mock__row"><span>INV-1040</span><span>Shree Agencies</span><span>₹32,900</span><i class="tag tag--ok">Paid</i></div><div class="mock__row"><span>INV-1039</span><span>Rao Electricals</span><span>₹9,780</span><i class="tag tag--late">Overdue</i></div><div class="mock__sum"><span>GST this month</span><span>₹42,310</span></div></div>
         </div>
       </div>
       <div class="product__info">
@@ -131,11 +133,11 @@
       </div>
     </section>
     <section class="product product--flip" id="sahayak" aria-labelledby="sahayak-title">
-      <div class="panel panel--geru product__panel">
+      <div class="panel panel--deep product__panel">
         <span class="panel__bg panel__bg--sm" lang="hi" aria-hidden="true">सहायक</span>
         <div class="panel__body">
           <p class="panel__title panel__title--md" aria-hidden="true">Sahayak</p>
-          <div class="mock" role="img" aria-label="Illustration of Sahayak answering a customer question in a chat"><div class="mock__top"><i></i><i></i><i></i><b>Website chat</b></div><p class="mock__bubble">Do you deliver to Ahmedabad?</p><p class="mock__bubble mock__bubble--bot">Yes, orders reach Ahmedabad in 2–3 days. Shall I check stock for you?</p><p class="mock__bubble">Yes, the steel water bottle.</p><p class="mock__bubble mock__bubble--bot">We have 46 in stock. Here's the link to order.</p><p class="mock__note">Sahayak can hand the chat to your team at any point</p></div>
+          <div class="mock" role="img" aria-label="Illustration of Sahayak answering a customer question in a chat"><div class="mock__top"><i></i><i></i><i></i><b>Website chat</b><span class="mock__app">Sahayak</span></div><p class="mock__bubble">Do you deliver to Ahmedabad?</p><p class="mock__bubble mock__bubble--bot">Yes, orders reach Ahmedabad in 2–3 days. Shall I check stock for you?</p><p class="mock__bubble">Yes, the steel water bottle.</p><p class="mock__bubble mock__bubble--bot">We have 46 in stock. Here's the link to order.</p><p class="mock__note">Sahayak can hand the chat to your team at any point</p></div>
         </div>
       </div>
       <div class="product__info">
@@ -150,11 +152,11 @@
       </div>
     </section>
     <section class="product" id="kosh" aria-labelledby="kosh-title">
-      <div class="panel panel--deep product__panel">
+      <div class="panel panel--neel product__panel">
         <span class="panel__bg panel__bg--sm" lang="hi" aria-hidden="true">कोष</span>
         <div class="panel__body">
           <p class="panel__title panel__title--md" aria-hidden="true">Kosh</p>
-          <div class="mock" role="img" aria-label="Illustration of Kosh showing stock levels, with one item running low"><div class="mock__top"><i></i><i></i><i></i><b>Stock: all locations</b></div><div class="mock__stock"><span>Steel water bottles</span><span>46</span><div class="mock__bar"><span style="width:46%"></span></div></div><div class="mock__stock"><span>USB-C cables</span><span>124</span><div class="mock__bar"><span style="width:90%"></span></div></div><div class="mock__stock"><span>A5 notebooks</span><span><i class="tag tag--late">Low</i> 12</span><div class="mock__bar mock__bar--low"><span style="width:12%"></span></div></div><div class="mock__stock"><span>Desk lamps</span><span>31</span><div class="mock__bar"><span style="width:31%"></span></div></div></div>
+          <div class="mock" role="img" aria-label="Illustration of Kosh showing stock levels, with one item running low"><div class="mock__top"><i></i><i></i><i></i><b>Stock: all locations</b><span class="mock__app">Kosh</span></div><div class="mock__stock"><span>Steel water bottles</span><span>46</span><div class="mock__bar"><span style="width:46%"></span></div></div><div class="mock__stock"><span>USB-C cables</span><span>124</span><div class="mock__bar"><span style="width:90%"></span></div></div><div class="mock__stock"><span>A5 notebooks</span><span><i class="tag tag--late">Low</i> 12</span><div class="mock__bar mock__bar--low"><span style="width:12%"></span></div></div><div class="mock__stock"><span>Desk lamps</span><span>31</span><div class="mock__bar"><span style="width:31%"></span></div></div></div>
         </div>
       </div>
       <div class="product__info">

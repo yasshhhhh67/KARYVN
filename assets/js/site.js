@@ -13,6 +13,7 @@
     menu.hidden = !open;
     button.setAttribute("aria-expanded", String(open));
     button.textContent = open ? "Close" : "Menu";
+    document.documentElement.classList.toggle("menu-open", open);
   }
 
   button.addEventListener("click", function () {
@@ -20,6 +21,10 @@
   });
   menu.addEventListener("click", function (e) {
     if (e.target.closest("a")) setOpen(false);
+  });
+  // A tap on the dimmed page behind the menu closes it.
+  document.addEventListener("click", function (e) {
+    if (!menu.hidden && !e.target.closest(".bar")) setOpen(false);
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !menu.hidden) {
