@@ -151,7 +151,8 @@ a.panel:focus-visible { outline: 2px solid currentColor; outline-offset: -10px; 
   text-decoration: none;
 }
 .menu .btn { margin-top: 20px; }
-html.menu-open { overflow: hidden; }
+/* Lock the page behind the open menu (body too, for Safari before iOS 16). */
+html.menu-open, html.menu-open body { overflow: hidden; overscroll-behavior: none; }
 html.menu-open body::after {
   content: "";
   position: fixed; inset: 0; z-index: 9;
@@ -784,6 +785,12 @@ a.cap:hover, a.panel:hover .cap--right { text-decoration: underline; text-underl
 }
 @media (max-width: 480px) {
   .foot__top { grid-template-columns: 1fr; }
+}
+/* Phones: footer links get a 44px-tall tap area; headings move up to keep the same look. */
+@media (max-width: 760px) {
+  .foot__h { margin-bottom: 3px; }
+  .foot__col li + li { margin-top: 0; }
+  .foot__col a { display: inline-block; padding: 11px 0; }
 }
 
 /* 404 */
