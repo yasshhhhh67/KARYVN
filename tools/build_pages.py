@@ -8,7 +8,7 @@ Edit the text and details in this file, then run from the project folder:
 It overwrites index.html, services/, products/, about/, contact/index.html and 404.html.
 Change those pages here, not in the HTML files, or the next run will undo the change.
 """
-import json, pathlib, sys
+import hashlib, json, pathlib, sys
 from urllib.parse import quote
 
 ROOT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent
@@ -22,6 +22,16 @@ STREET = "GF 44, Sunrise Commercial Complex"
 CITY, REGION, COUNTRY = "Surat", "Gujarat", "India"
 FOUNDED = "2025"
 MAPS = "https://www.google.com/maps/search/?api=1&query=" + quote(f"{STREET}, {CITY}, {REGION}")
+
+
+
+def version(rel):
+    """Short content hash, added to asset links so caches (Cloudflare, browsers) fetch each new version."""
+    return hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()[:10]
+
+
+CSS_V = version("assets/css/site.css")
+JS_V = version("assets/js/site.js")
 
 ARROW = '<svg class="cap__arrow" aria-hidden="true"><use href="#arrow"/></svg>'
 ORG_ID = SITE + "/#org"
@@ -66,8 +76,8 @@ def head(title, desc, path, graph):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/assets/css/site.css">
-  <script src="/assets/js/site.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v={CSS_V}">
+  <script src="/assets/js/site.js?v={JS_V}" defer></script>
   <noscript><style>@media (max-width: 760px) {{ .bar__menu {{ display: none !important; }} .menu[hidden] {{ display: grid; }} }}</style></noscript>
 
   <script type="application/ld+json">

@@ -63,7 +63,10 @@ Check GitHub's current documentation on custom domains before changing DNS, in c
 
   This overwrites `index.html`, `services/`, `products/`, `about/`, `contact/index.html` and
   `404.html`. Don't edit those HTML files by hand: the next run would undo it.
-  Styles (`assets/css/site.css`) and the script (`assets/js/site.js`) are edited directly.
+  Styles (`assets/css/site.css`) and the script (`assets/js/site.js`) are edited directly,
+  but run the generator after changing them too: pages link to them as `site.css?v=<hash>`,
+  and the new hash is what makes Cloudflare and browsers fetch the new file instead of a
+  cached old one.
 - The script needs only Python 3, nothing to install. GitHub Pages doesn't run it, so run it
   locally and commit the regenerated HTML along with your change.
 - Links use root paths (`/services/`, `/assets/...`), so preview through the local server
