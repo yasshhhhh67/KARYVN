@@ -248,10 +248,14 @@ WAYS = [
 ]
 
 STEPS = [
-    ("Understand", "We learn your business, your users and what success looks like before we suggest anything."),
-    ("Plan", "You get a clear scope, timeline and cost, written in plain language."),
-    ("Build", "We work in short cycles and show you working software as we go, not only at the end."),
-    ("Run", "After launch we can host, monitor and keep improving what we built."),
+    ("Understand", "We learn your business, your users and what success looks like before we suggest anything.",
+     "A short written brief of goals, users and constraints"),
+    ("Plan", "We turn the brief into a clear scope, timeline and cost, written in plain language.",
+     "Scope, timeline, cost and a first design direction"),
+    ("Build", "We work in short cycles and show you working software as we go, not only at the end.",
+     "Regular demos of working software you can try"),
+    ("Run", "After launch we can host, monitor and keep improving what we built.",
+     "Hosting, monitoring and a plan for what comes next"),
 ]
 
 STACK = [
@@ -346,7 +350,16 @@ def steps_html():
     return "\n".join(f"""        <li class="step">
           <h3 class="step__title"><span class="step__num">{i}</span> {t}</h3>
           <p>{d}</p>
-        </li>""" for i, (t, d) in enumerate(STEPS, 1))
+          <p class="step__get"><span class="label">You get</span>{g}</p>
+        </li>""" for i, (t, d, g) in enumerate(STEPS, 1))
+
+
+def chips(items):
+    """Pill links or facts in a page head."""
+    out = []
+    for href, text in items:
+        out.append(f'<a href="{href}">{text}</a>' if href else f"<span>{text}</span>")
+    return '<p class="chips">' + "".join(out) + "</p>"
 
 
 def stack_html():
@@ -368,7 +381,8 @@ def home():
           {icon(sid)}
           <h3>{name}</h3>
           <p>{text}</p>
-        </a>""" for sid, name, text, _ in SERVICES)
+          <ul class="minitags">{''.join(f'<li>{x}</li>' for x in inc[:3])}</ul>
+        </a>""" for sid, name, text, inc in SERVICES)
     products = "\n".join(
         f"""      <a class="panel {cls} panel--third" href="/products/#{pid}">
         <span class="panel__bg panel__bg--sm" lang="hi" aria-hidden="true">{hi}</span>
@@ -420,28 +434,26 @@ def home():
       </div>
     </div>
 
-    <section class="intro" aria-label="Why hybrid">
-      <p>Client work keeps us close to real problems across many industries. Building our own products makes us think about what it takes to keep software working long after launch. You get a team that thinks about both.</p>
+    <section class="block" aria-labelledby="sides-title">
+      <div class="split split--center">
+        <div class="prose">
+          <h2 id="sides-title" class="block__title">One team, two kinds of work</h2>
+          <p>Client work keeps us close to real problems across many industries. Building our own products makes us think about what it takes to keep software working long after launch. You get a team that thinks about both.</p>
+        </div>
+        <div class="sides">
+          <a class="side" href="/services/">
+            <span class="label">For clients</span>
+            <span class="side__title">Technology services, from a first website to a full platform.</span>
+            <span class="side__more">View services {ARROW}</span>
+          </a>
+          <a class="side side--dark" href="/products/">
+            <span class="label">For ourselves</span>
+            <span class="side__title">SaaS products we're building, to own and run ourselves.</span>
+            <span class="side__more">View products {ARROW}</span>
+          </a>
+        </div>
+      </div>
     </section>
-
-    <div class="duo">
-      <a class="panel panel--neel panel--half" href="/services/">
-        <span class="panel__body">
-          <span class="panel__title panel__title--md">For clients</span>
-          <span class="panel__en">Technology services, from a first website to a full platform.</span>
-        </span>
-        <span class="cap cap--left">Services</span>
-        <span class="cap cap--right">View services {ARROW}</span>
-      </a>
-      <a class="panel panel--deep panel--half" href="/products/">
-        <span class="panel__body">
-          <span class="panel__title panel__title--md">For ourselves</span>
-          <span class="panel__en">SaaS products we're building, to own and run ourselves.</span>
-        </span>
-        <span class="cap cap--left">Products</span>
-        <span class="cap cap--right">View products {ARROW}</span>
-      </a>
-    </div>
 
     <section class="block" aria-labelledby="services-title">
       <div class="block__head">
@@ -453,7 +465,7 @@ def home():
       </div>
     </section>
 
-    <section class="block" aria-labelledby="tech-title">
+    <section class="block block--tint" aria-labelledby="tech-title">
       <div class="block__head">
         <h2 id="tech-title" class="block__title">Technology we use</h2>
         <a class="textlink" href="/services/#stack">How we work {ARROW}</a>
@@ -461,13 +473,6 @@ def home():
       <dl class="stack stack--6">
 {stack_html()}
       </dl>
-    </section>
-
-    <section class="block" aria-labelledby="ways-title">
-      <h2 id="ways-title" class="block__title">Ways to work with us</h2>
-      <div class="values">
-{ways_html()}
-      </div>
     </section>
 
     <section class="block block--flush" aria-labelledby="products-title">
@@ -480,17 +485,29 @@ def home():
 {products}
     </div>
 
-    <section class="block" aria-labelledby="process-title">
+    <section class="block block--tint" aria-labelledby="process-title">
       <h2 id="process-title" class="block__title">How a project runs</h2>
       <ol class="steps">
 {steps_html()}
       </ol>
     </section>
 
-    <section class="block" aria-labelledby="faq-title">
-      <h2 id="faq-title" class="block__title">Questions</h2>
-      <div class="faq">
+    <section class="block" aria-labelledby="ways-title">
+      <h2 id="ways-title" class="block__title">Ways to work with us</h2>
+      <div class="values">
+{ways_html()}
+      </div>
+    </section>
+
+    <section class="block block--tint" aria-labelledby="faq-title">
+      <div class="split">
+        <div class="prose">
+          <h2 id="faq-title" class="block__title">Questions</h2>
+          <p>Don't see yours? Email <a href="mailto:{EMAIL}">{EMAIL}</a> and we'll answer it.</p>
+        </div>
+        <div class="faq">
 {faq}
+        </div>
       </div>
     </section>
 {CONTACT_PANEL}  </main>
@@ -520,6 +537,7 @@ def services():
       <div class="panel__body">
         <h1 id="page-title" class="panel__title panel__title--md">Services</h1>
         <p class="panel__en">We design, build and run software for businesses that need it done properly, from a first website to a full platform.</p>
+        {chips([(f"#{sid}", name) for sid, name, *_ in SERVICES])}
       </div>
       <p class="cap cap--left">For clients</p>
       <a class="cap cap--right" href="/contact/">Start a project {ARROW}</a>
@@ -532,7 +550,7 @@ def services():
       </div>
     </section>
 
-    <section class="block" aria-labelledby="ways-title">
+    <section class="block block--tint" aria-labelledby="ways-title">
       <h2 id="ways-title" class="block__title">Ways to work with us</h2>
       <p class="lede">Pick the arrangement that fits your project. You can move between them as your needs change.</p>
       <div class="values">
@@ -547,7 +565,7 @@ def services():
       </ol>
     </section>
 
-    <section class="block" id="stack" aria-labelledby="stack-title">
+    <section class="block block--tint" id="stack" aria-labelledby="stack-title">
       <h2 id="stack-title" class="block__title">Technology we use</h2>
       <p class="lede">We choose tools for each project, but these are the ones we reach for most.</p>
       <dl class="stack">
@@ -588,6 +606,7 @@ def products():
       <div class="panel__body">
         <h1 id="page-title" class="panel__title panel__title--md">Products</h1>
         <p class="panel__en">SaaS products we're building, to own and run ourselves. Each one is built by the same people and with the same practices we bring to client work.</p>
+        {chips([(f"#{pid}", name) for pid, name, *_ in PRODUCTS])}
       </div>
       <p class="cap cap--left">For ourselves</p>
     </section>
@@ -630,6 +649,7 @@ def about():
       <div class="panel__body">
         <h1 id="page-title" class="panel__title panel__title--md">About kāryavān</h1>
         <p class="panel__en">A technology company named for the work itself.</p>
+        {chips([("", f"Founded {FOUNDED}"), ("", f"{CITY}, {REGION}, {COUNTRY}"), ("/products/", "3 products in development")])}
       </div>
       <p class="cap cap--left">{CITY}, since {FOUNDED}</p>
     </section>
@@ -666,7 +686,7 @@ def about():
       </div>
     </section>
 
-    <section class="block" aria-labelledby="mission-title">
+    <section class="block block--tint" aria-labelledby="mission-title">
       <h2 id="mission-title" class="block__title">Vision and mission</h2>
       <div class="values values--2">
         <div class="value">
@@ -701,6 +721,7 @@ def contact():
       <div class="panel__body">
         <h1 id="page-title" class="panel__title panel__title--md">Contact</h1>
         <p class="panel__en">Start a project, ask about our products, or just say hello.</p>
+        {chips([(f"mailto:{EMAIL}", EMAIL), (f"tel:{TEL}", PHONE)])}
       </div>
       <p class="cap cap--left">{CITY}, {REGION}</p>
     </section>
@@ -723,7 +744,7 @@ def contact():
       </div>
     </section>
 
-    <section class="block" aria-labelledby="include-title">
+    <section class="block block--tint" aria-labelledby="include-title">
       <div class="split">
         <h2 id="include-title" class="block__title">What to include</h2>
         <ul class="checklist">

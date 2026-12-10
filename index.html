@@ -208,28 +208,26 @@
       </div>
     </div>
 
-    <section class="intro" aria-label="Why hybrid">
-      <p>Client work keeps us close to real problems across many industries. Building our own products makes us think about what it takes to keep software working long after launch. You get a team that thinks about both.</p>
+    <section class="block" aria-labelledby="sides-title">
+      <div class="split split--center">
+        <div class="prose">
+          <h2 id="sides-title" class="block__title">One team, two kinds of work</h2>
+          <p>Client work keeps us close to real problems across many industries. Building our own products makes us think about what it takes to keep software working long after launch. You get a team that thinks about both.</p>
+        </div>
+        <div class="sides">
+          <a class="side" href="/services/">
+            <span class="label">For clients</span>
+            <span class="side__title">Technology services, from a first website to a full platform.</span>
+            <span class="side__more">View services <svg class="cap__arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <a class="side side--dark" href="/products/">
+            <span class="label">For ourselves</span>
+            <span class="side__title">SaaS products we're building, to own and run ourselves.</span>
+            <span class="side__more">View products <svg class="cap__arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+        </div>
+      </div>
     </section>
-
-    <div class="duo">
-      <a class="panel panel--neel panel--half" href="/services/">
-        <span class="panel__body">
-          <span class="panel__title panel__title--md">For clients</span>
-          <span class="panel__en">Technology services, from a first website to a full platform.</span>
-        </span>
-        <span class="cap cap--left">Services</span>
-        <span class="cap cap--right">View services <svg class="cap__arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
-      </a>
-      <a class="panel panel--deep panel--half" href="/products/">
-        <span class="panel__body">
-          <span class="panel__title panel__title--md">For ourselves</span>
-          <span class="panel__en">SaaS products we're building, to own and run ourselves.</span>
-        </span>
-        <span class="cap cap--left">Products</span>
-        <span class="cap cap--right">View products <svg class="cap__arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
-      </a>
-    </div>
 
     <section class="block" aria-labelledby="services-title">
       <div class="block__head">
@@ -241,36 +239,42 @@
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="15" height="11" rx="1.5"/><path d="M7 19h5M9.5 15v4"/><rect x="17.5" y="9" width="4.5" height="11" rx="1"/></svg>
           <h3>Web and mobile apps</h3>
           <p>Websites, web applications and mobile apps, designed and built around how your business actually works.</p>
+          <ul class="minitags"><li>Business websites</li><li>Web applications</li><li>iOS and Android apps</li></ul>
         </a>
         <a class="grid3__item" href="/services/#software">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>
           <h3>Custom software and SaaS</h3>
           <p>Internal tools, customer portals and multi-tenant SaaS platforms, from first version to scale.</p>
+          <ul class="minitags"><li>Internal tools and dashboards</li><li>Customer portals</li><li>Multi-tenant SaaS</li></ul>
         </a>
         <a class="grid3__item" href="/services/#design">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 8-7 10-7-10z"/><circle cx="12" cy="11" r="2"/></svg>
           <h3>Product design</h3>
           <p>Research, UX and interface design that make software easy to learn and pleasant to use.</p>
+          <ul class="minitags"><li>User research</li><li>UX flows and wireframes</li><li>UI design and design systems</li></ul>
         </a>
         <a class="grid3__item" href="/services/#cloud">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.2 9.6 4.2 4.2 0 0 0 7 18z"/></svg>
           <h3>Cloud and DevOps</h3>
           <p>Hosting, deployment pipelines, monitoring and infrastructure that stay up and stay affordable.</p>
+          <ul class="minitags"><li>Cloud setup and migration</li><li>CI/CD pipelines</li><li>Monitoring and alerts</li></ul>
         </a>
         <a class="grid3__item" href="/services/#ai">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/><circle cx="12" cy="12" r="2.5"/></svg>
           <h3>AI and automation</h3>
           <p>Practical AI features and workflow automation that take repetitive work off your team.</p>
+          <ul class="minitags"><li>AI chat and search</li><li>Document processing</li><li>Workflow automation</li></ul>
         </a>
         <a class="grid3__item" href="/services/#consulting">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
           <h3>Technology consulting</h3>
           <p>Help choosing a stack, planning a build, or getting a stalled project moving again.</p>
+          <ul class="minitags"><li>Architecture and stack choices</li><li>Project planning and estimates</li><li>Code reviews</li></ul>
         </a>
       </div>
     </section>
 
-    <section class="block" aria-labelledby="tech-title">
+    <section class="block block--tint" aria-labelledby="tech-title">
       <div class="block__head">
         <h2 id="tech-title" class="block__title">Technology we use</h2>
         <a class="textlink" href="/services/#stack">How we work <svg class="cap__arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -283,27 +287,6 @@
         <div><dt>Cloud and DevOps</dt><dd>AWS, Google Cloud, Docker</dd></div>
         <div><dt>AI</dt><dd>LLM APIs, vector search</dd></div>
       </dl>
-    </section>
-
-    <section class="block" aria-labelledby="ways-title">
-      <h2 id="ways-title" class="block__title">Ways to work with us</h2>
-      <div class="values">
-        <div class="value">
-          <h3>Fixed-scope project</h3>
-          <p>A defined piece of work with an agreed scope, timeline and cost.</p>
-          <p class="value__best"><b>Best for:</b> a new website, app or the first version of a product.</p>
-        </div>
-        <div class="value">
-          <h3>Dedicated team</h3>
-          <p>Our designers and engineers work as an extension of your team, month to month.</p>
-          <p class="value__best"><b>Best for:</b> ongoing product development with changing priorities.</p>
-        </div>
-        <div class="value">
-          <h3>Ongoing support</h3>
-          <p>Hosting, monitoring, fixes and small improvements after launch.</p>
-          <p class="value__best"><b>Best for:</b> software that's live and needs looking after.</p>
-        </div>
-      </div>
     </section>
 
     <section class="block block--flush" aria-labelledby="products-title">
@@ -345,31 +328,60 @@
       </a>
     </div>
 
-    <section class="block" aria-labelledby="process-title">
+    <section class="block block--tint" aria-labelledby="process-title">
       <h2 id="process-title" class="block__title">How a project runs</h2>
       <ol class="steps">
         <li class="step">
           <h3 class="step__title"><span class="step__num">1</span> Understand</h3>
           <p>We learn your business, your users and what success looks like before we suggest anything.</p>
+          <p class="step__get"><span class="label">You get</span>A short written brief of goals, users and constraints</p>
         </li>
         <li class="step">
           <h3 class="step__title"><span class="step__num">2</span> Plan</h3>
-          <p>You get a clear scope, timeline and cost, written in plain language.</p>
+          <p>We turn the brief into a clear scope, timeline and cost, written in plain language.</p>
+          <p class="step__get"><span class="label">You get</span>Scope, timeline, cost and a first design direction</p>
         </li>
         <li class="step">
           <h3 class="step__title"><span class="step__num">3</span> Build</h3>
           <p>We work in short cycles and show you working software as we go, not only at the end.</p>
+          <p class="step__get"><span class="label">You get</span>Regular demos of working software you can try</p>
         </li>
         <li class="step">
           <h3 class="step__title"><span class="step__num">4</span> Run</h3>
           <p>After launch we can host, monitor and keep improving what we built.</p>
+          <p class="step__get"><span class="label">You get</span>Hosting, monitoring and a plan for what comes next</p>
         </li>
       </ol>
     </section>
 
-    <section class="block" aria-labelledby="faq-title">
-      <h2 id="faq-title" class="block__title">Questions</h2>
-      <div class="faq">
+    <section class="block" aria-labelledby="ways-title">
+      <h2 id="ways-title" class="block__title">Ways to work with us</h2>
+      <div class="values">
+        <div class="value">
+          <h3>Fixed-scope project</h3>
+          <p>A defined piece of work with an agreed scope, timeline and cost.</p>
+          <p class="value__best"><b>Best for:</b> a new website, app or the first version of a product.</p>
+        </div>
+        <div class="value">
+          <h3>Dedicated team</h3>
+          <p>Our designers and engineers work as an extension of your team, month to month.</p>
+          <p class="value__best"><b>Best for:</b> ongoing product development with changing priorities.</p>
+        </div>
+        <div class="value">
+          <h3>Ongoing support</h3>
+          <p>Hosting, monitoring, fixes and small improvements after launch.</p>
+          <p class="value__best"><b>Best for:</b> software that's live and needs looking after.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block--tint" aria-labelledby="faq-title">
+      <div class="split">
+        <div class="prose">
+          <h2 id="faq-title" class="block__title">Questions</h2>
+          <p>Don't see yours? Email <a href="mailto:contact@karyvn.tech">contact@karyvn.tech</a> and we'll answer it.</p>
+        </div>
+        <div class="faq">
         <details>
           <summary>What does “hybrid technology company” mean?</summary>
           <p>We do two kinds of work. We build software for clients, and we're building SaaS products of our own. The same team does both, so we build client software the way we want our own to be built: to keep working long after launch.</p>
@@ -398,6 +410,7 @@
           <summary>How do we get started?</summary>
           <p>Email <a href="mailto:contact@karyvn.tech">contact@karyvn.tech</a> or call <a href="tel:+917096200343">+91 70962 00343</a> with a few lines about your project. We'll reply to set up a first conversation.</p>
         </details>
+        </div>
       </div>
     </section>
 
